@@ -1,0 +1,20 @@
+[project]
+name = "volomirscrap"
+version = "0.1.0"
+description = "Scraper, tagger (OpenCode Go) y explorador de miniaturas de volomir.com"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.14.3",
+    "json-repair>=0.56.0",
+    "pillow>=12.1.1",
+    "python-dotenv>=1.2.4",
+    "requests>=2.32.5",
+    "streamlit>=1.54.0",
+    "tqdm>=4.67.3",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.2.0",
+]
