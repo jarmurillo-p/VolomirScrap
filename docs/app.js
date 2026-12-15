@@ -17,7 +17,7 @@ function buildFacets() {
     ["year", "Año", "Fecha", (i) => [i.year]],
     ["week", "Semana", "Fecha", (i) => [i.week]],
     ...TAX.categories.map((c) => [c.key, c.label, "Etiquetas", (i) => i.tags[c.key] || []]),
-    ["painter", "Pintor", "Autoría", txt("painter")],
+    ["painter", "Artista", "Autoría", txt("painter")],
     ["brand", "Marca", "Autoría", txt("brand")],
     ["status", "Estado", "Etiquetado", (i) => [i.status]],
   ];
@@ -86,7 +86,7 @@ function card(i) {
     <div class="ph"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(i.img)}" alt="${esc(i.title)}"
       onerror="this.style.display='none'"></div>
     <div class="info"><div class="t">${esc(i.subject || i.title)}</div>
-      <div class="m">📅 ${esc(i.year)} · ${esc(weekLabel(i.week))}${i.painter ? " · 🖌️ " + esc(i.painter) : ""}</div>${pills}</div>
+      <div class="m">📅 ${esc(i.year)} · ${esc(weekLabel(i.week))}${i.painter ? " · 🎨 " + esc(i.painter) : ""}</div>${pills}</div>
   </article>`;
 }
 
@@ -133,7 +133,7 @@ function openDetail(id) {
   $("#d-img").src = i.img;
   $("#d-title").textContent = i.subject || i.title;
   $("#d-meta").textContent = [i.title !== i.subject ? i.title : "", `${i.year} · ${weekLabel(i.week)}`,
-    i.painter && "Pintor: " + i.painter, i.brand && "Marca: " + i.brand].filter(Boolean).join(" · ");
+    i.painter && "Artista: " + i.painter, i.brand && "Marca: " + i.brand].filter(Boolean).join(" · ");
   $("#d-desc").textContent = i.description || "";
   $("#d-links").innerHTML = [
     i.link && `<a href="${esc(i.link)}" target="_blank" rel="noopener">🌐 Publicación original</a>`,
@@ -159,7 +159,7 @@ function setEditMode(on) {
 function renderEditor() {
   const i = current;
   const text = (f, l) => `<label class="edit-field"><span>${l}</span><input type="text" data-text="${f}" value="${esc(i[f])}"></label>`;
-  $("#d-edit").innerHTML = text("subject", "Tema") + text("painter", "Pintor") + text("brand", "Marca") +
+  $("#d-edit").innerHTML = text("subject", "Tema") + text("painter", "Artista") + text("brand", "Marca") +
     TAX.categories.map((c) => `<div class="edit-field"><span>${esc(c.label)}${c.single ? " (una)" : ""}</span><div class="chips">` +
       c.values.map((v) => `<label><input type="${c.single ? "radio" : "checkbox"}" name="e_${c.key}" data-cat="${c.key}" value="${v.key}"
         ${(i.tags[c.key] || []).includes(v.key) ? "checked" : ""}>${esc(v.label)}</label>`).join("") + `</div></div>`).join("") +

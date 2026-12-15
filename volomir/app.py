@@ -18,7 +18,7 @@ from volomir.taxonomy import CATEGORIES, SINGLE_VALUE, TAXONOMY  # noqa: E402
 PER_PAGE = 48
 COLS = 4
 PREVIEW = ["model_type", "race_species", "setting"]
-TEXT_FILTERS = {"painter": "Pintor", "brand": "Marca"}
+TEXT_FILTERS = {"painter": "Artista", "brand": "Marca"}
 
 st.set_page_config(page_title="Explorador de miniaturas", layout="wide")
 
@@ -77,7 +77,7 @@ def details(row: dict):
             with st.expander("Texto del artículo"):
                 st.write(row["source_text"])
     with c2:
-        labels = {"subject": "Tema", "painter": "Pintor", "brand": "Marca"}
+        labels = {"subject": "Tema", "painter": "Artista", "brand": "Marca"}
         new = {f: st.text_input(lbl, row["tags"].get(f, ""), key=f"t_{row['path']}_{f}")
                for f, lbl in labels.items()}
         for cat in CATEGORIES:
@@ -125,7 +125,7 @@ def main():
             load_rows.clear()
             st.rerun()
         ms = dict(on_change=reset_page, placeholder="Todas")
-        text = st.text_input("Buscar (título, descripción, tema, pintor, marca)", key="f_text",
+        text = st.text_input("Buscar (título, descripción, tema, artista, marca)", key="f_text",
                              on_change=reset_page).lower().strip()
 
         st.subheader("Fecha")
@@ -203,7 +203,7 @@ def main():
                     st.warning("Imagen no encontrada")
                 pills = [es.val(v) for c in PREVIEW for v in r["tags"].get(c, [])][:5]
                 who = r["tags"].get("painter")
-                st.caption(f"📅 {r['year']} · {es.week(r['week'])}" + (f" · 🖌️ {who}" if who else "")
+                st.caption(f"📅 {r['year']} · {es.week(r['week'])}" + (f" · 🎨 {who}" if who else "")
                            + "  \n" + " · ".join(pills))
                 if st.button("🔍 Ver detalle", key=f"d_{r['path']}", width="stretch"):
                     details(r)

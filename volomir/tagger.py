@@ -29,7 +29,7 @@ Use [] when nothing clearly fits; do not pad categories with weak guesses.
 Text fields (strings, "" if unknown):
 - description: one concise English sentence describing the miniature.
 - subject: what/who the miniature depicts, taken from the title (e.g. "Legolas", "Nurgle Plaguebearers").
-- painter: the painter/artist named in the title (usually after "por"/"by"), else "".
+- painter: the artist credited in the title (painter and/or sculptor, usually after "por"/"by"), else "".
 - brand: the manufacturer/sculpting company if named in the title or text, else "".
 Title and article text are given before each image; use them for subject, painter, brand and scale,
 and as a hint for the rest, but tag what the image shows.
