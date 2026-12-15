@@ -54,7 +54,15 @@ details.facet summary .n { color: var(--accent); font-weight: 600; }
 dialog { width: min(1100px, 94vw); max-height: 92vh; border: none; border-radius: 14px; padding: 0;
          background: var(--card); color: var(--text); }
 dialog::backdrop { background: rgba(0,0,0,.55); }
-.close-row { position: sticky; top: 0; display: flex; justify-content: flex-end; padding: 8px; background: var(--card); z-index: 1; }
+.close-row { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 8px; background: var(--card); z-index: 1; }
+/* prev/next arrows, fixed to the viewport edges over the dialog */
+.nav-arrow { position: fixed; top: 50%; transform: translateY(-50%); z-index: 2; width: 46px; height: 64px;
+             font-size: 2.2rem; line-height: 1; padding: 0; border-radius: 12px; border: none;
+             background: rgba(0,0,0,.45); color: #fff; }
+.nav-arrow:hover:not(:disabled) { background: rgba(0,0,0,.7); }
+.nav-arrow:disabled { opacity: .15; }
+.nav-arrow.left { left: max(4px, calc(3vw - 23px)); }
+.nav-arrow.right { right: max(4px, calc(3vw - 23px)); }
 .detail { display: grid; grid-template-columns: 3fr 2fr; gap: 20px; padding: 0 20px 20px; }
 .detail-img img { width: 100%; border-radius: var(--radius); }
 .detail h2 { margin: 0 0 4px; font-size: 1.25rem; }

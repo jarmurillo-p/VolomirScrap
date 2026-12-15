@@ -42,7 +42,12 @@
   </div>
 
   <dialog id="detail">
-    <form method="dialog" class="close-row"><button aria-label="Cerrar">✕</button></form>
+    <form method="dialog" class="close-row">
+      <span id="d-pos" class="muted small"></span>
+      <button aria-label="Cerrar">✕</button>
+    </form>
+    <button id="d-prev" class="nav-arrow left" aria-label="Anterior" title="Anterior (←)">‹</button>
+    <button id="d-next" class="nav-arrow right" aria-label="Siguiente" title="Siguiente (→)">›</button>
     <div class="detail">
       <div class="detail-img">
         <img id="d-img" alt="" referrerpolicy="no-referrer">

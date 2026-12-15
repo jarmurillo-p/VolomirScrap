@@ -143,7 +143,28 @@ function openDetail(id) {
     `<div class="tagline"><b>${esc(c.label)}</b>${i.tags[c.key].map((v) => `<span class="pill">${esc(LABEL[c.key + ":" + v] || v)}</span>`).join("")}</div>`
   ).join("") + `<p class="muted small">${esc(TAX.status[i.status] || i.status)}${i.edited_by ? " por " + esc(i.edited_by) : ""}${i.model && !i.edited_by ? " · " + esc(i.model) : ""}</p>`;
   setEditMode(false);
-  $("#detail").showModal();
+  updateNav();
+  if (!$("#detail").open) $("#detail").showModal();
+}
+
+// Navigate through the current filtered results (crosses page boundaries)
+function currentIndex() { return HITS.findIndex((i) => i.id === current?.id); }
+function updateNav() {
+  const idx = currentIndex();
+  $("#d-prev").disabled = idx <= 0;
+  $("#d-next").disabled = idx < 0 || idx >= HITS.length - 1;
+  $("#d-pos").textContent = idx >= 0 ? `${idx + 1} de ${HITS.length.toLocaleString("es")}` : "";
+}
+function step(delta) {
+  if (!$("#d-edit").hidden) return; // don't lose an unsent correction
+  const idx = currentIndex() + delta;
+  if (idx < 0 || idx >= HITS.length) return;
+  openDetail(HITS[idx].id);
+  const page = Math.floor(idx / PER_PAGE) + 1;
+  if (page !== state.page) { state.page = page; render(); }
+  // preload the next image in the same direction
+  const nxt = HITS[idx + delta];
+  if (nxt) new Image().src = nxt.img;
 }
 
 function setEditMode(on) {
@@ -153,6 +174,7 @@ function setEditMode(on) {
   $("#d-send-btn").hidden = !on;
   $("#d-cancel-btn").hidden = !on;
   $("#d-help").hidden = !on;
+  $("#d-prev").hidden = $("#d-next").hidden = on;
   if (on) renderEditor();
 }
 
@@ -205,6 +227,13 @@ async function init() {
   $("#prev").addEventListener("click", () => { state.page--; render(); scrollTo(0, 0); });
   $("#next").addEventListener("click", () => { state.page++; render(); scrollTo(0, 0); });
   $("#grid").addEventListener("click", (e) => { const c = e.target.closest(".card"); if (c) openDetail(c.dataset.id); });
+  $("#d-prev").addEventListener("click", () => step(-1));
+  $("#d-next").addEventListener("click", () => step(1));
+  document.addEventListener("keydown", (e) => {
+    if (!$("#detail").open || e.target.matches?.("input[type=text], textarea")) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+  });
   $("#d-edit-btn").addEventListener("click", () => setEditMode(true));
   $("#d-cancel-btn").addEventListener("click", () => setEditMode(false));
   $("#d-send-btn").addEventListener("click", sendCorrection);
