@@ -1,0 +1,60 @@
+name: Aplicar corrección de etiquetas
+
+on:
+  issues:
+    types: [opened]
+
+# One edit at a time so two corrections never overwrite each other
+concurrency:
+  group: apply-edit
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  apply:
+    if: startsWith(github.event.issue.title, '[corrección]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validar autor y aplicar
+        id: apply
+        env:
+          # Passed via env, never interpolated into the script, to avoid injection
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          REPLY_FILE: ${{ runner.temp }}/reply.md
+        run: |
+          set +e
+          python scripts/apply_edit.py
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Commit
+        if: steps.apply.outputs.code == '0'
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/miniatures.json
+          git commit -m "Corrección de etiquetas #${ISSUE_NUMBER} por ${ISSUE_AUTHOR}"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+      - name: Responder y cerrar el issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REPLY_FILE: ${{ runner.temp }}/reply.md
+          CODE: ${{ steps.apply.outputs.code }}
+        run: |
+          [ -f "$REPLY_FILE" ] || echo "❌ Error inesperado al aplicar la corrección; revisa el log de la Action." > "$REPLY_FILE"
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$REPLY_FILE"
+          if [ "$CODE" = "0" ]; then reason=completed; else reason="not planned"; fi
+          gh issue close "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --reason "$reason"

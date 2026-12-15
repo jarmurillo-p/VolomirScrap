@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Explorador de miniaturas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🎨 Explorador de miniaturas</h1>
+    <p class="sub">Las «Imprescindibles» de <a href="https://volomir.com" target="_blank" rel="noopener">volomir.com</a>,
+      etiquetadas para buscar y filtrar. Las imágenes se cargan desde su web original.</p>
+    <button id="toggle-filters" class="only-mobile">☰ Filtros</button>
+  </header>
+
+  <div class="layout">
+    <aside id="filters">
+      <div class="row">
+        <button id="clear">🧹 Limpiar filtros</button>
+      </div>
+      <label class="search">Buscar
+        <input id="q" type="search" placeholder="Título, tema, pintor, marca…">
+      </label>
+      <label class="check"><input id="match-all" type="checkbox"> Exigir todas las etiquetas marcadas dentro de cada categoría</label>
+      <div id="facets"></div>
+    </aside>
+
+    <main>
+      <div class="bar">
+        <span id="count"></span>
+        <span id="stats" class="muted"></span>
+      </div>
+      <div id="grid" class="grid"></div>
+      <nav class="pager">
+        <button id="prev">⬅️ Anterior</button>
+        <span id="page"></span>
+        <button id="next">Siguiente ➡️</button>
+      </nav>
+    </main>
+  </div>
+
+  <dialog id="detail">
+    <form method="dialog" class="close-row"><button aria-label="Cerrar">✕</button></form>
+    <div class="detail">
+      <div class="detail-img">
+        <img id="d-img" alt="" referrerpolicy="no-referrer">
+        <div class="links" id="d-links"></div>
+      </div>
+      <div class="detail-info">
+        <h2 id="d-title"></h2>
+        <p id="d-meta" class="muted"></p>
+        <p id="d-desc"></p>
+        <div id="d-view"></div>
+        <div id="d-edit" hidden></div>
+        <div class="row">
+          <button id="d-edit-btn">✏️ Proponer corrección</button>
+          <button id="d-send-btn" class="primary" hidden>📨 Enviar corrección a GitHub</button>
+          <button id="d-cancel-btn" hidden>Cancelar</button>
+        </div>
+        <p id="d-help" class="muted small" hidden>
+          Se abrirá un issue en GitHub con tu corrección. Solo se aplica si tu usuario está en la lista de editores;
+          en unos minutos la web se actualiza sola.
+        </p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

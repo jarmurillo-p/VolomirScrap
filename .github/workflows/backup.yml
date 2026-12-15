@@ -1,0 +1,23 @@
+name: Copia de seguridad semanal
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"   # lunes 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Crear release con los datos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="backup-$(date -u +%Y-%m-%d)"
+          zip -j "$tag.zip" docs/data/*.json
+          gh release create "$tag" "$tag.zip" --title "Copia $(date -u +%Y-%m-%d)" \
+            --notes "Copia automática de docs/data (etiquetas y taxonomía)." --latest=false || echo "Ya existe $tag"
