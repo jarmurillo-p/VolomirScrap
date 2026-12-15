@@ -6,7 +6,7 @@ wheels/
 *.egg-info
 .venv
 .env
-data/
+/data/
 *.db
 archive/
 .ipynb_checkpoints/

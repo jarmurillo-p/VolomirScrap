@@ -1,0 +1,639 @@
+{
+ "prompt_version": "v2",
+ "categories": [
+  {
+   "key": "completion_state",
+   "label": "Estado de pintura",
+   "single": true,
+   "values": [
+    {
+     "key": "painted",
+     "label": "pintada"
+    },
+    {
+     "key": "unpainted",
+     "label": "sin pintar"
+    },
+    {
+     "key": "wip",
+     "label": "en proceso"
+    }
+   ]
+  },
+  {
+   "key": "setting",
+   "label": "Ambientación",
+   "single": false,
+   "values": [
+    {
+     "key": "fantasy",
+     "label": "fantasía"
+    },
+    {
+     "key": "sci-fi",
+     "label": "ciencia ficción"
+    },
+    {
+     "key": "historical",
+     "label": "histórico"
+    },
+    {
+     "key": "modern",
+     "label": "moderno"
+    },
+    {
+     "key": "mythology",
+     "label": "mitología"
+    },
+    {
+     "key": "steampunk",
+     "label": "steampunk"
+    },
+    {
+     "key": "cyberpunk",
+     "label": "cyberpunk"
+    },
+    {
+     "key": "post-apocalyptic",
+     "label": "postapocalíptico"
+    }
+   ]
+  },
+  {
+   "key": "tone",
+   "label": "Tono",
+   "single": false,
+   "values": [
+    {
+     "key": "heroic",
+     "label": "heroico"
+    },
+    {
+     "key": "horror",
+     "label": "terror"
+    },
+    {
+     "key": "whimsical",
+     "label": "fantasioso / caprichoso"
+    },
+    {
+     "key": "comedic",
+     "label": "cómico"
+    },
+    {
+     "key": "noir",
+     "label": "noir"
+    }
+   ]
+  },
+  {
+   "key": "race_species",
+   "label": "Raza / especie",
+   "single": false,
+   "values": [
+    {
+     "key": "human",
+     "label": "humano"
+    },
+    {
+     "key": "elf",
+     "label": "elfo"
+    },
+    {
+     "key": "dwarf",
+     "label": "enano"
+    },
+    {
+     "key": "orc_goblin",
+     "label": "orco / goblin"
+    },
+    {
+     "key": "undead",
+     "label": "no muerto"
+    },
+    {
+     "key": "vampire",
+     "label": "vampiro"
+    },
+    {
+     "key": "demon_chaos",
+     "label": "demonio / caos"
+    },
+    {
+     "key": "angel",
+     "label": "ángel"
+    },
+    {
+     "key": "giant",
+     "label": "gigante"
+    },
+    {
+     "key": "alien",
+     "label": "alienígena"
+    },
+    {
+     "key": "insectoid",
+     "label": "insectoide"
+    },
+    {
+     "key": "lizardfolk",
+     "label": "hombre lagarto"
+    },
+    {
+     "key": "ratkin",
+     "label": "hombre rata"
+    },
+    {
+     "key": "robot_android",
+     "label": "robot / androide"
+    },
+    {
+     "key": "beast_creature",
+     "label": "bestia / criatura"
+    },
+    {
+     "key": "dragon",
+     "label": "dragón"
+    },
+    {
+     "key": "hybrid",
+     "label": "híbrido"
+    },
+    {
+     "key": "anthropomorphic",
+     "label": "antropomorfo"
+    }
+   ]
+  },
+  {
+   "key": "class_role",
+   "label": "Clase / rol",
+   "single": false,
+   "values": [
+    {
+     "key": "warrior",
+     "label": "guerrero"
+    },
+    {
+     "key": "knight",
+     "label": "caballero"
+    },
+    {
+     "key": "barbarian",
+     "label": "bárbaro"
+    },
+    {
+     "key": "soldier",
+     "label": "soldado"
+    },
+    {
+     "key": "hunter",
+     "label": "cazador"
+    },
+    {
+     "key": "assassin",
+     "label": "asesino"
+    },
+    {
+     "key": "mage",
+     "label": "mago"
+    },
+    {
+     "key": "priest",
+     "label": "sacerdote"
+    },
+    {
+     "key": "monk",
+     "label": "monje"
+    },
+    {
+     "key": "noble_leader",
+     "label": "noble / líder"
+    },
+    {
+     "key": "pirate",
+     "label": "pirata"
+    },
+    {
+     "key": "pilot",
+     "label": "piloto"
+    },
+    {
+     "key": "civilian",
+     "label": "civil"
+    },
+    {
+     "key": "monster",
+     "label": "monstruo"
+    }
+   ]
+  },
+  {
+   "key": "model_type",
+   "label": "Tipo de miniatura",
+   "single": true,
+   "values": [
+    {
+     "key": "infantry",
+     "label": "infantería"
+    },
+    {
+     "key": "cavalry_mount",
+     "label": "caballería / montura"
+    },
+    {
+     "key": "creature",
+     "label": "criatura"
+    },
+    {
+     "key": "vehicle",
+     "label": "vehículo"
+    },
+    {
+     "key": "warmachine",
+     "label": "máquina de guerra"
+    },
+    {
+     "key": "bust",
+     "label": "busto"
+    },
+    {
+     "key": "scenery_terrain",
+     "label": "escenografía"
+    },
+    {
+     "key": "animal",
+     "label": "animal"
+    },
+    {
+     "key": "diorama",
+     "label": "diorama"
+    },
+    {
+     "key": "vignette",
+     "label": "viñeta"
+    },
+    {
+     "key": "group",
+     "label": "grupo"
+    }
+   ]
+  },
+  {
+   "key": "scale",
+   "label": "Escala",
+   "single": true,
+   "values": [
+    {
+     "key": "28-35mm",
+     "label": "28–35 mm"
+    },
+    {
+     "key": "54-75mm",
+     "label": "54–75 mm"
+    },
+    {
+     "key": "90mm+",
+     "label": "90 mm o más"
+    }
+   ]
+  },
+  {
+   "key": "surface_materials",
+   "label": "Materiales",
+   "single": false,
+   "values": [
+    {
+     "key": "metal",
+     "label": "metal"
+    },
+    {
+     "key": "wood",
+     "label": "madera"
+    },
+    {
+     "key": "fabric",
+     "label": "tela"
+    },
+    {
+     "key": "leather",
+     "label": "cuero"
+    },
+    {
+     "key": "bone",
+     "label": "hueso"
+    },
+    {
+     "key": "stone",
+     "label": "piedra"
+    },
+    {
+     "key": "flesh",
+     "label": "piel / carne"
+    },
+    {
+     "key": "energy_glow",
+     "label": "brillo / energía"
+    },
+    {
+     "key": "plants",
+     "label": "plantas"
+    },
+    {
+     "key": "liquid",
+     "label": "líquido"
+    },
+    {
+     "key": "rust",
+     "label": "óxido"
+    },
+    {
+     "key": "crystal",
+     "label": "cristal"
+    },
+    {
+     "key": "scales",
+     "label": "escamas"
+    },
+    {
+     "key": "paper",
+     "label": "papel"
+    }
+   ]
+  },
+  {
+   "key": "equipment_loadout",
+   "label": "Equipo",
+   "single": false,
+   "values": [
+    {
+     "key": "sword",
+     "label": "espada"
+    },
+    {
+     "key": "axe",
+     "label": "hacha"
+    },
+    {
+     "key": "hammer",
+     "label": "martillo"
+    },
+    {
+     "key": "mace",
+     "label": "maza"
+    },
+    {
+     "key": "spear",
+     "label": "lanza"
+    },
+    {
+     "key": "polearm",
+     "label": "arma de asta"
+    },
+    {
+     "key": "dagger",
+     "label": "daga"
+    },
+    {
+     "key": "knife",
+     "label": "cuchillo"
+    },
+    {
+     "key": "staff",
+     "label": "bastón"
+    },
+    {
+     "key": "wand",
+     "label": "varita"
+    },
+    {
+     "key": "shield",
+     "label": "escudo"
+    },
+    {
+     "key": "bow",
+     "label": "arco"
+    },
+    {
+     "key": "crossbow",
+     "label": "ballesta"
+    },
+    {
+     "key": "firearm",
+     "label": "arma de fuego"
+    },
+    {
+     "key": "energy_weapon",
+     "label": "arma de energía"
+    },
+    {
+     "key": "heavy_weapon",
+     "label": "arma pesada"
+    },
+    {
+     "key": "armor",
+     "label": "armadura"
+    },
+    {
+     "key": "tools",
+     "label": "herramientas"
+    },
+    {
+     "key": "gear",
+     "label": "equipamiento"
+    },
+    {
+     "key": "banner",
+     "label": "estandarte"
+    },
+    {
+     "key": "backpack",
+     "label": "mochila"
+    },
+    {
+     "key": "pouches",
+     "label": "bolsas"
+    },
+    {
+     "key": "cape",
+     "label": "capa"
+    },
+    {
+     "key": "cloak",
+     "label": "manto"
+    },
+    {
+     "key": "instrument",
+     "label": "instrumento"
+    },
+    {
+     "key": "book",
+     "label": "libro"
+    },
+    {
+     "key": "scroll",
+     "label": "pergamino"
+    },
+    {
+     "key": "grenades",
+     "label": "granadas"
+    },
+    {
+     "key": "explosives",
+     "label": "explosivos"
+    }
+   ]
+  },
+  {
+   "key": "anatomy",
+   "label": "Anatomía",
+   "single": false,
+   "values": [
+    {
+     "key": "claws",
+     "label": "garras"
+    },
+    {
+     "key": "tails",
+     "label": "cola"
+    },
+    {
+     "key": "fangs",
+     "label": "colmillos"
+    },
+    {
+     "key": "wings",
+     "label": "alas"
+    },
+    {
+     "key": "horns",
+     "label": "cuernos"
+    },
+    {
+     "key": "tentacles",
+     "label": "tentáculos"
+    }
+   ]
+  },
+  {
+   "key": "environment_basing",
+   "label": "Peana / entorno",
+   "single": false,
+   "values": [
+    {
+     "key": "forest_jungle",
+     "label": "bosque / jungla"
+    },
+    {
+     "key": "desert_tundra",
+     "label": "desierto / tundra"
+    },
+    {
+     "key": "urban_industrial",
+     "label": "urbano / industrial"
+    },
+    {
+     "key": "dungeon_interior",
+     "label": "mazmorra / interior"
+    },
+    {
+     "key": "ruins",
+     "label": "ruinas"
+    },
+    {
+     "key": "mystical_magic",
+     "label": "místico / mágico"
+    },
+    {
+     "key": "water_aquatic",
+     "label": "agua / acuático"
+    },
+    {
+     "key": "snow_ice",
+     "label": "nieve / hielo"
+    },
+    {
+     "key": "space",
+     "label": "espacio"
+    },
+    {
+     "key": "plain_base",
+     "label": "peana lisa"
+    }
+   ]
+  },
+  {
+   "key": "predominant_colors",
+   "label": "Colores predominantes",
+   "single": false,
+   "values": [
+    {
+     "key": "red",
+     "label": "rojo"
+    },
+    {
+     "key": "blue",
+     "label": "azul"
+    },
+    {
+     "key": "green",
+     "label": "verde"
+    },
+    {
+     "key": "yellow",
+     "label": "amarillo"
+    },
+    {
+     "key": "orange",
+     "label": "naranja"
+    },
+    {
+     "key": "purple",
+     "label": "morado"
+    },
+    {
+     "key": "brown",
+     "label": "marrón"
+    },
+    {
+     "key": "black",
+     "label": "negro"
+    },
+    {
+     "key": "white",
+     "label": "blanco"
+    },
+    {
+     "key": "gray",
+     "label": "gris"
+    },
+    {
+     "key": "magenta",
+     "label": "magenta"
+    },
+    {
+     "key": "cyan",
+     "label": "cian"
+    },
+    {
+     "key": "gold",
+     "label": "dorado"
+    },
+    {
+     "key": "silver",
+     "label": "plateado"
+    },
+    {
+     "key": "bronze",
+     "label": "bronce"
+    }
+   ]
+  }
+ ],
+ "status": {
+  "pending": "pendiente",
+  "tagged": "etiquetada",
+  "error": "error",
+  "edited": "editada a mano"
+ }
+}
