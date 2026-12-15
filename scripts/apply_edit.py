@@ -65,7 +65,7 @@ def main():
 
     DATA.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     changes = [f"- **{c}**: {', '.join(before.get(c, [])) or '—'} → {', '.join(item['tags'].get(c, [])) or '—'}"
-               for c in CATEGORIES if before.get(c, []) != item["tags"].get(c, [])]
+               for c in CATEGORIES if set(before.get(c, [])) != set(item["tags"].get(c, []))]
     reply(f"✅ Corrección aplicada a `{item['id']}` por @{author}.\n\n" + ("\n".join(changes) or "Sin cambios en etiquetas."), 0)
 
 
