@@ -1,3 +1,3 @@
 # Usuarios de GitHub autorizados a corregir etiquetas desde la web (uno por línea).
 # Los issues de cualquier otra persona se cierran sin aplicar cambios.
-josermulb
+jarmurillo-p
