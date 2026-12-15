@@ -19,15 +19,22 @@ from tqdm import tqdm
 
 from . import config as cfg
 from . import store
-from .taxonomy import prompt_block, validate_tags
+from .taxonomy import PROMPT_VERSION, batch_schema, prompt_block, validate_tags
 
 SYSTEM = f"""You are an expert miniature painter and tabletop wargaming hobbyist.
-For each miniature image, return tags using ONLY these allowed values (snake_case, as written):
+For each miniature image, return tags using ONLY these allowed values (exactly as written).
+Use [] when nothing clearly fits; do not pad categories with weak guesses.
 {prompt_block()}
-Rules: completion_state is about the paint job; use [] when nothing fits; several values allowed.
-Also write "description": one concise English sentence describing the miniature.
-Answer ONLY with a JSON object: {{"results": [{{"index": <n>, "description": "...", <category>: [...], ...}}]}}
-with one entry per image, in order."""
+
+Text fields (strings, "" if unknown):
+- description: one concise English sentence describing the miniature.
+- subject: what/who the miniature depicts, taken from the title (e.g. "Legolas", "Nurgle Plaguebearers").
+- painter: the painter/artist named in the title (usually after "por"/"by"), else "".
+- brand: the manufacturer/sculpting company if named in the title or text, else "".
+Title and article text are given before each image; use them for subject, painter, brand and scale,
+and as a hint for the rest, but tag what the image shows.
+
+Answer ONLY with JSON: {{"results": [{{"index": <n>, ...all fields...}}]}}, one entry per image, in order."""
 
 
 class QuotaExceeded(Exception):
@@ -71,7 +78,10 @@ class GoClient:
                 time.sleep(2 ** attempt * 2)
                 continue
             if r.status_code == 400 and "response_format" in payload:
-                payload = {k: v for k, v in payload.items() if k != "response_format"}
+                # strict schema unsupported -> fall back to plain JSON mode, then to no constraint
+                fmt = payload["response_format"]
+                payload = {**payload, "response_format": {"type": "json_object"}} \
+                    if fmt.get("type") == "json_schema" else {k: v for k, v in payload.items() if k != "response_format"}
                 continue
             r.raise_for_status()
             return r.json()["choices"][0]["message"]["content"]
@@ -93,7 +103,8 @@ def build_payload(model: str, rows) -> dict:
         content += [{"type": "text", "text": ctx},
                     {"type": "image_url", "image_url": {"url": encode_image(row["path"])}}]
     return {"model": model, "temperature": 0.1,
-            "response_format": {"type": "json_object"},
+            "response_format": {"type": "json_schema", "json_schema": {
+                "name": "miniature_tags", "strict": True, "schema": batch_schema()}},
             "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": content}]}
 
 
@@ -116,8 +127,9 @@ def tag_batch(client: GoClient, rows, dry_run=False):
     if dry_run:
         shown = json.dumps(payload, ensure_ascii=False)
         print(shown[:1500] + (" ...[imágenes en base64 omitidas]" if len(shown) > 1500 else ""))
-        return [None] * len(rows)
-    return parse(client.chat(payload), len(rows))
+        return [None] * len(rows), None
+    raw = client.chat(payload)
+    return parse(raw, len(rows)), raw
 
 
 def main():
@@ -126,7 +138,8 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--batch", type=int, default=cfg.IMAGES_PER_REQUEST)
     ap.add_argument("--workers", type=int, default=2)
-    ap.add_argument("--retag", action="store_true", help="re-tag images tagged by another model")
+    ap.add_argument("--retag", action="store_true",
+                    help="re-tag images tagged by another model or an older prompt version")
     ap.add_argument("--path", help="tag a single image (key relative to data/)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--list-models", action="store_true")
@@ -142,7 +155,9 @@ def main():
         if a.path:
             q, params = "SELECT * FROM images WHERE path=?", [a.path]
         elif a.retag:
-            q, params = "SELECT * FROM images WHERE status!='edited' AND IFNULL(model,'')!=? ORDER BY path DESC", [a.model]
+            q = ("SELECT * FROM images WHERE status!='edited' AND "
+                 "(IFNULL(model,'')!=? OR IFNULL(prompt_version,'')!=?) ORDER BY path DESC")
+            params = [a.model, PROMPT_VERSION]
         else:
             q, params = "SELECT * FROM images WHERE status IN ('pending','error') ORDER BY path DESC", []
         rows = con.execute(q + (f" LIMIT {a.limit}" if a.limit else ""), params).fetchall()
@@ -161,18 +176,19 @@ def main():
             for fut in as_completed(futs):
                 batch = futs[fut]
                 try:
-                    results = fut.result()
+                    results, raw = fut.result()
                 except QuotaExceeded as e:
                     print(f"\nLímite de OpenCode Go alcanzado, parando: {e}")
                     ex.shutdown(cancel_futures=True)
                     break
                 except Exception as e:  # noqa: BLE001
-                    results, msg = [None] * len(batch), str(e)
+                    results, raw, msg = [None] * len(batch), None, str(e)
                 else:
                     msg = "invalid/missing JSON for this image"
                 for row, tags in zip(batch, results):
                     if tags:
-                        store.save_tags(con, row["path"], tags, a.model); ok += 1
+                        store.save_tags(con, row["path"], tags, a.model, raw=raw,
+                                        prompt_version=PROMPT_VERSION); ok += 1
                     else:
                         store.mark_error(con, row["path"], msg); err += 1
                 con.commit()

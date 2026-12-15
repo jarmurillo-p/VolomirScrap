@@ -27,6 +27,10 @@ def connect() -> sqlite3.Connection:
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA journal_mode=WAL")
     con.executescript(SCHEMA)
+    cols = {r[1] for r in con.execute("PRAGMA table_info(images)")}
+    for col in ("raw_response", "prompt_version"):
+        if col not in cols:
+            con.execute(f"ALTER TABLE images ADD COLUMN {col} TEXT")
     return con
 
 
@@ -62,12 +66,15 @@ def upsert_meta(con, key: str, **fields):
                 f"ON CONFLICT(path) DO UPDATE SET {updates}", [key, *fields.values()])
 
 
-def save_tags(con, key: str, tags: dict, model: str, status: str = "tagged"):
+def save_tags(con, key: str, tags: dict, model: str, status: str = "tagged",
+              raw: str | None = None, prompt_version: str | None = None):
+    """tags: validated dict; 'description' goes to its own column, subject/painter/brand stay in tags JSON."""
     tags = dict(tags)
     desc = tags.pop("description", "")
-    con.execute("UPDATE images SET tags=?, description=?, model=?, tagged_at=?, status=? WHERE path=?",
+    con.execute("UPDATE images SET tags=?, description=?, model=?, tagged_at=?, status=?, "
+                "raw_response=COALESCE(?, raw_response), prompt_version=COALESCE(?, prompt_version) WHERE path=?",
                 (json.dumps(tags, ensure_ascii=False), desc, model,
-                 datetime.now(timezone.utc).isoformat(timespec="seconds"), status, key))
+                 datetime.now(timezone.utc).isoformat(timespec="seconds"), status, raw, prompt_version, key))
 
 
 def mark_error(con, key: str, msg: str):

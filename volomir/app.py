@@ -11,11 +11,11 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from volomir import store  # noqa: E402
 from volomir.config import DATA_DIR, ROOT, THUMBS_DIR  # noqa: E402
-from volomir.taxonomy import CATEGORIES, TAXONOMY  # noqa: E402
+from volomir.taxonomy import CATEGORIES, SINGLE_VALUE, TAXONOMY  # noqa: E402
 
 PER_PAGE = 48
 COLS = 4
-PREVIEW = ["model_type", "race_species", "genre"]
+PREVIEW = ["model_type", "race_species", "setting"]
 
 st.set_page_config(page_title="Miniature Tag Explorer", layout="wide")
 
@@ -64,10 +64,12 @@ def details(row: dict):
             with st.expander("Texto del artículo"):
                 st.write(row["source_text"])
     with c2:
-        new = {}
+        new = {f: st.text_input(f.title(), row["tags"].get(f, ""), key=f"t_{row['path']}_{f}")
+               for f in ("subject", "painter", "brand")}
         for cat in CATEGORIES:
             cur = [v for v in row["tags"].get(cat, []) if v in TAXONOMY[cat]]
             new[cat] = st.multiselect(cat.replace("_", " ").title(), TAXONOMY[cat], default=cur,
+                                      max_selections=1 if cat in SINGLE_VALUE else None,
                                       key=f"e_{row['path']}_{cat}")
         new["description"] = st.text_area("Descripción", row["description"] or "", height=120)
         b1, b2 = st.columns(2)
@@ -97,7 +99,7 @@ def main():
 
     with st.sidebar:
         st.button("Limpiar filtros", on_click=clear_filters, width="stretch")
-        text = st.text_input("Buscar (título/descripción)", key="f_text").lower().strip()
+        text = st.text_input("Buscar (título, descripción, pintor, marca)", key="f_text").lower().strip()
         years = st.multiselect("Año", sorted({r["year"] for r in rows}, reverse=True), key="f_year")
         weeks = st.multiselect("Semana", sorted({r["week"] for r in rows}), key="f_week")
         status = st.multiselect("Estado", sorted({r["status"] for r in rows}), key="f_status")
@@ -108,7 +110,8 @@ def main():
             return False
         if status and r["status"] not in status:
             return False
-        if text and text not in f"{r['title'] or ''} {r['description'] or ''} {r['source_text'] or ''}".lower():
+        if text and text not in " ".join([r["title"] or "", r["description"] or "", r["source_text"] or "",
+                                *(r["tags"].get(f, "") for f in ("subject", "painter", "brand"))]).lower():
             return False
         return all(not v or set(v) & set(r["tags"].get(c, [])) for c, v in sel.items())
 
