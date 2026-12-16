@@ -28,6 +28,8 @@ más los campos de texto `description`, `subject`, `painter` y `brand` (sacados 
 Cambiar la taxonomía o el prompt implica subir `PROMPT_VERSION`; `--retag` reprocesa lo que tenga otra versión.
 
 ## Web pública (GitHub Pages)
+🌐 **https://jarmurillo-p.github.io/VolomirScrap/**
+
 Web estática de solo lectura en `docs/`: filtros, búsqueda y fichas. Las imágenes **no se suben**: se enlazan
 a las originales de volomir.com por HTTPS.
 
